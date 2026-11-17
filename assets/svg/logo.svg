@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 122 36" width="244" height="72" fill="none" stroke="#141210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Oriel</title>
+  <path d="M2 36V16a12 12 0 0 1 24 0v20z"/>
+  <path d="M14 4v32M2 22h24"/>
+  <path d="M58 26a10 10 0 1 1-20 0a10 10 0 1 1 20 0"/>
+  <path d="M66 36V16M66 25a9 9 0 0 1 9-9h2"/>
+  <path d="M84 36V16M84 8v.01"/>
+  <path d="M91 26h20a10 10 0 1 0-2.93 7.07"/>
+  <path d="M119 4v32"/>
+</svg>

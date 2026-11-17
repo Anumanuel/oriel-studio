@@ -1,0 +1,234 @@
+/* ==========================================================================
+   ORIEL — base.css
+   Design tokens · reset · typography · utilities
+   Change brand colours / fonts here — every other file reads these tokens.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: five tones, nothing else ---------------------------------- */
+  --ink: #141210;          /* dark base  */
+  --bone: #efece6;         /* light base */
+  --kiln: #d4532a;         /* accent — large text, UI fills (ink text on top) */
+  --sand: #c9bba5;         /* subtle secondary — lines, glows, highlights   */
+  --stone: #6b665e;        /* muted text on bone (AA 4.5:1)                 */
+
+  --ink-rgb: 20 18 16;
+  --bone-rgb: 239 236 230;
+  --kiln-rgb: 212 83 42;
+  --sand-rgb: 201 187 165;
+
+  --line: rgb(var(--ink-rgb) / 0.13);
+  --line-strong: rgb(var(--ink-rgb) / 0.28);
+  --line-light: rgb(var(--bone-rgb) / 0.14);
+  --muted-light: rgb(var(--bone-rgb) / 0.66);  /* muted text on ink (AA) */
+  --wash: rgb(var(--ink-rgb) / 0.045);           /* card surface on bone   */
+
+  /* ---- Typography -------------------------------------------------------- */
+  --font-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  --fs-mega: clamp(4.6rem, 13.2vw, 15.5rem);
+  --fs-display: clamp(3.6rem, 10vw, 11.5rem);
+  --fs-h1: clamp(2.9rem, 7.2vw, 8.2rem);
+  --fs-h2: clamp(2.35rem, 5vw, 5.5rem);
+  --fs-h3: clamp(1.55rem, 2.5vw, 2.5rem);
+  --fs-h4: clamp(1.18rem, 1.45vw, 1.45rem);
+  --fs-lead: clamp(1.08rem, 1.35vw, 1.35rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.72rem;
+
+  --lh-tight: 0.9;
+  --lh-snug: 1.08;
+  --lh-body: 1.62;
+  --tracking-display: -0.035em;
+
+  /* ---- Space & grid ------------------------------------------------------ */
+  --gutter: clamp(1rem, 2.6vw, 2.75rem);
+  --col-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  --frame: clamp(0.5rem, 0.9vw, 0.875rem);
+  --section: clamp(6rem, 12vw, 11.5rem);
+  --maxw: 1680px;
+  --header-h: 5rem;
+
+  /* ---- Shape: one corner language ---------------------------------------- */
+  --radius: clamp(1.15rem, 1.7vw, 1.75rem);
+  --radius-sm: 0.9rem;
+  --pill: 999px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* "oriel" — reveals  */
+  --ease-ui: cubic-bezier(0.45, 0, 0.25, 1);     /* power2 — UI        */
+  --dur-ui: 0.42s;
+
+  color-scheme: light;
+}
+
+/* ---- Reset --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--stone) var(--bone);
+  scrollbar-width: thin;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+
+::selection { background: var(--kiln); color: var(--ink); }
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--bone); }
+::-webkit-scrollbar-thumb { background: var(--stone); border-radius: 99px; border: 3px solid var(--bone); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--kiln);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Typography ---------------------------------------------------------- */
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-display);
+}
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-h2); line-height: 0.98; }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.025em; }
+h4 { font-size: var(--fs-h4); letter-spacing: -0.015em; }
+
+h1 em, h2 em, h3 em, .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.lead { font-size: var(--fs-lead); line-height: 1.5; letter-spacing: -0.01em; }
+.small { font-size: var(--fs-small); }
+.muted { color: var(--stone); }
+.on-ink .muted, .is-ink .muted { color: var(--muted-light); }
+.accent { color: var(--kiln); }
+.tone { color: var(--stone); }               /* second tone of two-tone headings */
+.is-ink .tone { color: rgb(var(--bone-rgb) / 0.45); }
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* ---- Layout utilities ---------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.section { padding-block: var(--section); position: relative; }
+
+.is-ink {
+  background: var(--ink);
+  color: var(--bone);
+  --line: var(--line-light);
+}
+
+.framed {
+  margin-inline: var(--frame);
+  border-radius: var(--radius);
+}
+
+.hairline { height: 1px; background: var(--line); border: 0; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--pill);
+  background: var(--kiln);
+  color: var(--ink);
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ease-ui);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* ---- Film grain ---------------------------------------------------------- */
+/* Kept ~1.25× the viewport (not 3×) so the composited layer stays light on GPUs */
+.grain {
+  position: fixed;
+  inset: -12%;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 7s steps(9) infinite;
+}
+
+/* ---- Images -------------------------------------------------------------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sand);
+  isolation: isolate;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

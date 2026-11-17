@@ -1,0 +1,77 @@
+/* ==========================================================================
+   ORIEL — animations.css
+   Keyframes + pre-animation states.
+   Hidden states ONLY apply under html.js (added by the inline head script)
+   and never under html.is-static (reduced motion, or JS/CDN failure fallback),
+   so content is always visible without JavaScript.
+   ========================================================================== */
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3%, -5%); }
+  20% { transform: translate(-7%, 2%); }
+  30% { transform: translate(4%, -8%); }
+  40% { transform: translate(-2%, 8%); }
+  50% { transform: translate(-7%, 4%); }
+  60% { transform: translate(8%, 0); }
+  70% { transform: translate(0, 7%); }
+  80% { transform: translate(2%, 8%); }
+  90% { transform: translate(-5%, 5%); }
+}
+@media (max-width: 768px) { .grain { animation: none; } }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: 50% 0; }
+  45% { transform: scaleY(1); transform-origin: 50% 0; }
+  55% { transform: scaleY(1); transform-origin: 50% 100%; }
+  100% { transform: scaleY(0); transform-origin: 50% 100%; }
+}
+
+@keyframes dash-flow { to { stroke-dashoffset: -40; } }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-spin { to { --angle: 360deg; } }
+
+/* ---- Pre-animation states (JS will animate them in) --------------------- */
+html.js:not(.is-static) [data-split],
+html.js:not(.is-static) [data-hero-fade],
+html.js:not(.is-static) [data-reveal] { visibility: hidden; }
+
+html.js:not(.is-static) [data-reveal-img] { clip-path: inset(100% 0 0 0); }
+
+html.js:not(.is-static) [data-reveal-line] { transform: scaleX(0); transform-origin: 0 50%; }
+
+/* ---- Reduced motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { animation: none; }
+}
+html.is-static .preloader,
+html.is-static .transition { display: none !important; }
+html.is-static { overflow: visible; }

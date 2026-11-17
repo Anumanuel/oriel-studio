@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oriel — Architecture &amp; Build Studio | Lisbon · Zürich · Dubai</title>
+  <meta name="description" content="Oriel designs and builds homes, hotels and cultural buildings shaped by daylight — one accountable team from first sketch to final key. Studios in Lisbon, Zürich and Dubai.">
+  <link rel="canonical" href="https://anumanuel.github.io/oriel-studio/">
+  <meta name="theme-color" content="#141210">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oriel">
+  <meta property="og:title" content="Oriel — Architecture shaped by light">
+  <meta property="og:description" content="An architecture and build studio designing homes, hotels and cultural spaces where daylight does the heavy lifting.">
+  <meta property="og:url" content="https://anumanuel.github.io/oriel-studio/">
+  <meta property="og:image" content="https://anumanuel.github.io/oriel-studio/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oriel — Architecture shaped by light">
+  <meta name="twitter:description" content="Homes, hotels and cultural buildings, designed and built by one accountable team.">
+  <meta name="twitter:image" content="https://anumanuel.github.io/oriel-studio/assets/img/og-cover.jpg">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+
+  <script>
+    (function (h) {
+      h.className = h.className.replace('no-js', 'js');
+      try {
+        var s = window.sessionStorage;
+        if (!s.getItem('oriel:visited')) h.classList.add('is-preloading');
+        else if (s.getItem('oriel:transition')) h.classList.add('is-entering');
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        h.classList.add('is-static'); h.classList.remove('is-preloading', 'is-entering');
+      }
+      setTimeout(function () {
+        if (!h.classList.contains('is-ready')) { h.classList.add('is-static'); h.classList.remove('is-preloading', 'is-entering'); }
+      }, 6000);
+    })(document.documentElement);
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="preconnect" href="https://fastly.picsum.photos">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&amp;display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/combine/npm/gsap@3.13.0/dist/gsap.min.js,npm/gsap@3.13.0/dist/ScrollTrigger.min.js,npm/gsap@3.13.0/dist/SplitText.min.js,npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js,npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js,npm/gsap@3.13.0/dist/MotionPathPlugin.min.js,npm/gsap@3.13.0/dist/Flip.min.js,npm/gsap@3.13.0/dist/Draggable.min.js,npm/gsap@3.13.0/dist/InertiaPlugin.min.js,npm/gsap@3.13.0/dist/CustomEase.min.js,npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="home" data-hero="dark">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Preloader (first visit per session) -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__panel preloader__panel--top"></div>
+    <div class="preloader__panel preloader__panel--bottom"></div>
+    <div class="preloader__content">
+      <svg class="preloader__logo" viewBox="0 2 122 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 36V16a12 12 0 0 1 24 0v20z"/><path d="M14 4v32M2 22h24"/><path d="M58 26a10 10 0 1 1-20 0a10 10 0 1 1 20 0"/><path d="M66 36V16M66 25a9 9 0 0 1 9-9h2"/><path d="M84 36V16M84 8v.01"/><path d="M91 26h20a10 10 0 1 0-2.93 7.07"/><path d="M119 4v32"/>
+      </svg>
+      <div class="preloader__bar"><span class="preloader__progress"></span></div>
+      <div class="preloader__foot">
+        <p class="preloader__caption">Architecture &amp; Build<br>Lisbon · Zürich · Dubai</p>
+        <span class="preloader__count num">000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page transition overlay -->
+  <div class="transition" aria-hidden="true">
+    <div class="transition__accent"></div>
+    <div class="transition__panel"><span class="transition__mask"><span class="transition__label">Home</span></span></div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a class="header__logo" href="index.html" aria-label="Oriel — home">
+        <svg class="logo" viewBox="0 2 122 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 36V16a12 12 0 0 1 24 0v20z"/><path d="M14 4v32M2 22h24"/><path d="M58 26a10 10 0 1 1-20 0a10 10 0 1 1 20 0"/><path d="M66 36V16M66 25a9 9 0 0 1 9-9h2"/><path d="M84 36V16M84 8v.01"/><path d="M91 26h20a10 10 0 1 0-2.93 7.07"/><path d="M119 4v32"/></svg>
+      </a>
+      <nav class="header__nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-magnetic="0.2">Home</a></li>
+          <li><a href="about.html" data-magnetic="0.2">Studio</a></li>
+          <li><a href="services.html" data-magnetic="0.2">Services</a></li>
+          <li><a href="work.html" data-magnetic="0.2">Work</a></li>
+          <li><a href="contact.html" data-magnetic="0.2">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--accent btn--small header__cta" href="contact.html" data-magnetic="0.2"><span class="roll"><span data-text="Start a project">Start a project</span></span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__lines" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== OVERLAY MENU ========== -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="menu__bg"></div>
+    <div class="menu__inner container">
+      <nav class="menu__nav" aria-label="Menu">
+        <ol class="menu__list">
+          <li><a class="menu__link" href="index.html" aria-current="page" data-caption="Casa Alva — Comporta"><span class="menu__index">01</span><span class="menu__mask"><span class="menu__text">Home</span></span></a></li>
+          <li><a class="menu__link" href="about.html" data-caption="The studio — since 2009"><span class="menu__index">02</span><span class="menu__mask"><span class="menu__text">Studio</span></span></a></li>
+          <li><a class="menu__link" href="services.html" data-caption="Five disciplines, one team"><span class="menu__index">03</span><span class="menu__mask"><span class="menu__text">Services</span></span></a></li>
+          <li><a class="menu__link" href="work.html" data-caption="Biblioteca Espiral — Porto"><span class="menu__index">04</span><span class="menu__mask"><span class="menu__text">Work</span></span></a></li>
+          <li><a class="menu__link" href="contact.html" data-caption="Rua da Junqueira, Lisbon"><span class="menu__index">05</span><span class="menu__mask"><span class="menu__text">Contact</span></span></a></li>
+        </ol>
+      </nav>
+      <div class="menu__preview" aria-hidden="true">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://picsum.photos/id/947/720/900" alt="" width="720" height="900" decoding="async">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://picsum.photos/id/954/720/900" alt="" width="720" height="900" decoding="async">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://picsum.photos/id/893/720/900" alt="" width="720" height="900" decoding="async">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://picsum.photos/id/949/720/900" alt="" width="720" height="900" decoding="async">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://picsum.photos/id/1081/720/900" alt="" width="720" height="900" decoding="async">
+        <span class="menu__preview-cap"></span>
+      </div>
+      <div class="menu__meta">
+        <div class="menu__meta-group">
+          <div><span class="menu__meta-title">New projects</span><a href="mailto:hello@oriel.studio">hello@oriel.studio</a></div>
+          <div><span class="menu__meta-title">Lisbon studio</span><a href="tel:+351213040118">+351 213 040 118</a></div>
+        </div>
+        <div class="menu__meta-group">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" data-hero-scope aria-labelledby="hero-title">
+      <div class="hero__sun" aria-hidden="true"></div>
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__fallback" aria-hidden="true">
+        <svg viewBox="0 0 600 260" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path d="M10 240h580"/><path d="M60 240V128h6v112"/><path d="M110 240V150h220v90"/>
+          <path d="M137 150v90M164 150v90M191 150v90M218 150v90M245 150v90M272 150v90M299 150v90"/>
+          <path d="M150 150V84h380v66z"/><path d="M180 100h320v34H180z"/><path d="M132 84v-8h420v8"/><path d="M370 240v-6h170v6"/>
+        </svg>
+      </div>
+      <div class="hero__inner container">
+        <div class="hero__top">
+          <p class="label" data-hero-fade>Architecture &amp; Build — Est. 2009</p>
+          <p class="label num hero__coords" data-hero-fade>38.7139° N &nbsp;/&nbsp; 9.1394° W</p>
+        </div>
+        <div class="hero__body">
+          <span class="tag tag--glass" data-hero-fade>Lisbon · Zürich · Dubai</span>
+          <h1 class="hero__title" id="hero-title">
+            <span class="sr-only">Oriel, architecture and build studio: </span>
+            <span class="hero__line" data-split="chars">Shaped</span>
+            <span class="hero__line" data-split="chars">by <em>light</em></span>
+          </h1>
+          <div class="hero__foot">
+            <p class="hero__lede" data-hero-fade>We design and build homes, hotels and cultural spaces where daylight does the heavy lifting — one accountable team from first sketch to final key.</p>
+            <div class="hero__ctas" data-hero-fade>
+              <a class="btn btn--accent" href="work.html" data-magnetic="0.25"><span class="roll"><span data-text="Explore our work">Explore our work</span></span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--ghost" href="contact.html" data-magnetic="0.25"><span class="roll"><span data-text="Start a project">Start a project</span></span></a>
+            </div>
+          </div>
+        </div>
+        <aside class="hero__stats" aria-label="Studio at a glance">
+          <div class="hero__stat glass" data-hero-fade><span class="hero__stat-num">16</span><span class="hero__stat-label">Years of practice</span></div>
+          <div class="hero__stat glass" data-hero-fade><span class="hero__stat-num">140+</span><span class="hero__stat-label">Buildings delivered</span></div>
+        </aside>
+        <p class="hero__hint label" aria-hidden="true" data-hero-fade>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+          Move the cursor — you’re the sun
+        </p>
+      </div>
+      <a class="hero__scroll" href="#intro"><span>Scroll to explore</span><span class="hero__scroll-line" aria-hidden="true"></span></a>
+    </section>
+
+    <!-- ========== INTRO ========== -->
+    <section class="intro section" id="intro" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="sect-head__meta">
+          <span class="tag">The studio</span>
+          <span class="index"><b>01</b> / 06</span>
+        </div>
+        <h2 class="sr-only" id="intro-title">About Oriel</h2>
+        <p class="intro__statement" data-words-light>
+          We design and build <span class="pill-img"><img src="https://picsum.photos/id/947/240/96" alt="" width="240" height="96" loading="lazy"></span> architecture that answers to its site — the arc of the sun, the line of the coast, the weight of local stone. <span class="pill-img"><img src="https://picsum.photos/id/954/240/96" alt="" width="240" height="96" loading="lazy"></span> Every drawing is priced, every price is built, and every building is handed over by the people who drew it.
+        </p>
+        <div class="intro__foot">
+          <div class="intro__sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+          </div>
+          <p class="intro__aside" data-reveal>Founded in Lisbon by an architect and a master builder, Oriel is 64 people across three studios — architects, engineers, quantity surveyors and site crews who share one programme, one budget and one standard.</p>
+          <a class="link-arrow intro__link" href="about.html" data-reveal>Meet the studio <span class="link-arrow__line" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <section class="ticker" aria-label="Our disciplines">
+      <div class="marquee" data-marquee="70">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span class="marquee__item">Architecture</span>
+            <svg class="marquee__sun" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+            <span class="marquee__item"><em>Interiors</em></span>
+            <svg class="marquee__sun" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+            <span class="marquee__item">Design &amp; Build</span>
+            <svg class="marquee__sun" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+            <span class="marquee__item"><em>Landscape</em></span>
+            <svg class="marquee__sun" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+            <span class="marquee__item">Restoration</span>
+            <svg class="marquee__sun" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DISCIPLINES (pinned horizontal) ========== -->
+    <section class="disciplines is-ink" id="disciplines" aria-labelledby="disc-title">
+      <div class="disciplines__track">
+        <div class="disc-intro">
+          <div class="sect-head__meta">
+            <span class="tag">Disciplines</span>
+            <span class="index"><b>02</b> / 06</span>
+          </div>
+          <h2 id="disc-title" data-split>Five disciplines. <span class="tone">One accountable team.</span></h2>
+          <p class="muted" data-reveal>Most projects stall in the gap between the architect’s drawings and the contractor’s quote. We closed it: architects, engineers and site crews share one office, one programme and one budget.</p>
+          <p class="disc-intro__hint label" aria-hidden="true">Keep scrolling <span></span></p>
+        </div>
+
+        <article class="disc-card">
+          <div class="disc-card__top">
+            <span class="disc-card__num">01</span>
+            <svg class="disc-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-draw><path d="M4 42h40"/><path d="M9 42V21L24 9l15 12v21"/><path d="M19 42V30h10v12"/><path d="M32 6a4 4 0 1 0 0 .01"/></svg>
+          </div>
+          <div class="media disc-card__media"><img src="https://picsum.photos/id/893/800/500" alt="Sweeping white façade of a contemporary building in monochrome" width="800" height="500" loading="lazy"></div>
+          <h3>Architecture</h3>
+          <p>Concept, planning and technical design for private homes, hotels and cultural buildings — drawn with the sun path open on the second screen.</p>
+          <a class="link-arrow" href="services.html#architecture">Explore <span class="link-arrow__line" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="disc-card">
+          <div class="disc-card__top">
+            <span class="disc-card__num">02</span>
+            <svg class="disc-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-draw><path d="M6 6h36v36H6z"/><path d="M6 30h10"/><path d="M16 30a10 10 0 0 0-10-10"/><path d="M26 14h10v18H26z"/><path d="M22 42V36h14v6"/></svg>
+          </div>
+          <div class="media disc-card__media"><img src="https://picsum.photos/id/625/800/500" alt="Sunlit dining room with timber floor and a round table by tall windows" width="800" height="500" loading="lazy"></div>
+          <h3>Interior Architecture</h3>
+          <p>Joinery, lighting and material palettes resolved to the millimetre, so the inside feels inevitable rather than decorated.</p>
+          <a class="link-arrow" href="services.html#interiors">Explore <span class="link-arrow__line" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="disc-card">
+          <div class="disc-card__top">
+            <span class="disc-card__num">03</span>
+            <svg class="disc-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-draw><path d="M4 42h40"/><path d="M8 42V32h11v10M19 42V32h11v10"/><path d="M13 32V22h11v10"/><path d="M38 42V6"/><path d="M38 8H18"/><path d="M38 14l-6-6"/><path d="M22 8v7"/></svg>
+          </div>
+          <div class="media disc-card__media"><img src="https://picsum.photos/id/1076/800/500" alt="Timber-clad building rising to a sharp corner against the sky" width="800" height="500" loading="lazy"></div>
+          <h3>Design &amp; Build</h3>
+          <p>Our own site crews and trusted trades deliver what we draw — fixed price, single contract, one phone number for everything.</p>
+          <a class="link-arrow" href="services.html#design-build">Explore <span class="link-arrow__line" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="disc-card">
+          <div class="disc-card__top">
+            <span class="disc-card__num">04</span>
+            <svg class="disc-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-draw><path d="M34 15a5 5 0 1 0 0 .01"/><path d="M4 35c6-6 12-8 20-4s14 4 20-2"/><path d="M4 42c8-4 16-5 24-2s12 2 16 0"/><path d="M12 30V22M12 22l-3 3M12 24l3-3"/></svg>
+          </div>
+          <div class="media disc-card__media"><img src="https://picsum.photos/id/1057/800/500" alt="Terraced coastal hillside with pines above a calm sea at dusk" width="800" height="500" loading="lazy"></div>
+          <h3>Landscape &amp; Site</h3>
+          <p>Terraces, pools, planting and topography designed with the building, not after it — so the edges belong to the land.</p>
+          <a class="link-arrow" href="services.html#landscape">Explore <span class="link-arrow__line" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="disc-card">
+          <div class="disc-card__top">
+            <span class="disc-card__num">05</span>
+            <svg class="disc-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-draw><path d="M8 42V22a16 16 0 0 1 32 0v20"/><path d="M8 30h32M8 36h32"/><path d="M16 30v6M28 30v6M22 36v6M34 36v6"/><path d="M24 6v4"/></svg>
+          </div>
+          <div class="media disc-card__media"><img src="https://picsum.photos/id/508/800/500" alt="White vaulted nave with tall slender columns and soft light" width="800" height="500" loading="lazy"></div>
+          <h3>Restoration &amp; Reuse</h3>
+          <p>Careful surgery for listed and forgotten buildings — keeping the soul, replacing the plumbing, and earning another hundred years.</p>
+          <a class="link-arrow" href="services.html#restoration">Explore <span class="link-arrow__line" aria-hidden="true"></span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="stats section" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="sect-head">
+          <div class="sect-head__meta">
+            <span class="tag">In numbers</span>
+            <span class="index"><b>03</b> / 06</span>
+          </div>
+          <h2 class="sect-head__title" id="stats-title" data-split>Proof, measured in square metres <span class="tone">and handshakes.</span></h2>
+          <p class="sect-head__aside muted" data-reveal>We track every project against its first cost plan. These are the numbers we’d want to see if we were the client.</p>
+        </div>
+
+        <div class="stats__grid" data-stats>
+          <div class="stat">
+            <p class="stat__num"><span data-count="16">16</span></p>
+            <div class="stat__viz">
+              <svg class="stat__dim" viewBox="0 0 240 70" aria-hidden="true">
+                <path d="M6 66V54M21 66V50M36 66V51M51 66V46M66 66V44M81 66V45M96 66V39M111 66V36M126 66V38M141 66V32M156 66V28M171 66V30M186 66V24M201 66V19M216 66V15"/>
+                <path class="dim-accent" d="M231 66V8"/>
+              </svg>
+            </div>
+            <p class="stat__label">Years of practice — one bar for every year since we opened in a Lisbon garage.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num"><span data-count="140">140</span><sup>+</sup></p>
+            <div class="stat__viz">
+              <svg class="stat__dim" viewBox="0 0 240 70" aria-hidden="true">
+                <text x="120" y="22" text-anchor="middle">2009 — 2025</text>
+                <line x1="4" y1="40" x2="236" y2="40"/>
+                <path d="M4 28v24M236 28v24"/>
+                <path class="dim-accent" d="M-1 45l10-10M231 45l10-10"/>
+              </svg>
+            </div>
+            <p class="stat__label">Homes, hotels, workplaces and cultural buildings completed and handed over.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num"><span data-count="98">98</span><sup>%</sup></p>
+            <div class="stat__viz">
+              <svg class="stat__ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="54"/><circle class="ring-arc" cx="60" cy="60" r="54" data-ring="0.98"/></svg>
+            </div>
+            <p class="stat__label">Delivered on or under the contract price agreed at technical design.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num"><span data-count="92">92</span><sup>%</sup></p>
+            <div class="stat__viz">
+              <svg class="stat__ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="54"/><circle class="ring-arc" cx="60" cy="60" r="54" data-ring="0.92"/></svg>
+            </div>
+            <p class="stat__label">Of new commissions come from returning clients or their referrals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section class="process section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="sect-head">
+          <div class="sect-head__meta">
+            <span class="tag">Process</span>
+            <span class="index"><b>04</b> / 06</span>
+          </div>
+          <h2 class="sect-head__title" id="process-title" data-split>From survey to keys, <span class="tone">in four movements.</span></h2>
+          <p class="sect-head__aside muted" data-reveal>One team carries your project from the first site walk to the twelve-month visit. Nothing gets lost in a handover, because there isn’t one.</p>
+        </div>
+
+        <div class="process__steps" data-process>
+          <svg class="process__svg" aria-hidden="true">
+            <path class="process__path-bg"/>
+            <path class="process__path"/>
+            <g class="process__sun">
+              <circle class="process__sun-halo" r="20"/>
+              <circle class="process__sun-core" r="8"/>
+              <path class="process__sun-rays" d="M0 -15v-5M0 15v5M-15 0h-5M15 0h5M-10.6 -10.6l-3.5 -3.5M10.6 10.6l3.5 3.5M-10.6 10.6l-3.5 3.5M10.6 -10.6l3.5 -3.5"/>
+            </g>
+          </svg>
+          <ol class="process__list">
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__head"><span class="step__num">01 — Listen</span></div>
+              <h3>Listen &amp; survey</h3>
+              <p>We walk the site at dawn and dusk, measure the light and listen longer than we talk. You leave with a feasibility study and an honest budget range.</p>
+              <span class="step__time label">2 – 4 weeks</span>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__head"><span class="step__num">02 — Design</span></div>
+              <h3>Design &amp; cost</h3>
+              <p>Concept, planning and technical drawings in weekly sessions. A quantity surveyor prices every material as it’s chosen — so the tender holds no surprises.</p>
+              <span class="step__time label">3 – 6 months</span>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__head"><span class="step__num">03 — Build</span></div>
+              <h3>Build</h3>
+              <p>Our crews build what we drew, against a fixed contract price, with a live programme on your phone and a short film from site every Friday.</p>
+              <span class="step__time label">9 – 18 months</span>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__head"><span class="step__num">04 — Live</span></div>
+              <h3>Hand over &amp; aftercare</h3>
+              <p>We hand you the keys in person, then return at six and twelve months to tune, fix and photograph the building with you living in it.</p>
+              <span class="step__time label">12 months of care</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED WORK ========== -->
+    <section class="featured section" aria-labelledby="work-title">
+      <div class="container">
+        <div class="sect-head">
+          <div class="sect-head__meta">
+            <span class="tag">Selected work</span>
+            <span class="index"><b>05</b> / 06</span>
+          </div>
+          <h2 class="sect-head__title" id="work-title" data-split>Buildings that <em>hold</em> the light.</h2>
+          <p class="sect-head__aside muted" data-reveal>Four recent handovers — a beach house, a desert pavilion, a sixteenth-century cloister and fifty-two homes on the Tagus.</p>
+        </div>
+
+        <div class="featured__grid">
+          <a class="project-card" href="work.html#casa-alva" data-cursor="View" data-distort>
+            <div class="media project-card__media" data-distort-media data-reveal-img><img src="https://picsum.photos/id/947/1400/1050" alt="Whitewashed house with a domed tower and terracotta urn above the sea" width="1400" height="1050" loading="lazy"></div>
+            <div class="project-card__info">
+              <div><h3 class="project-card__title">Casa Alva</h3><p class="project-card__meta">Comporta, Portugal</p></div>
+              <span class="project-card__tag">Residential · 2024</span>
+            </div>
+          </a>
+          <a class="project-card" href="work.html#meridian-pavilion" data-cursor="View" data-distort>
+            <div class="media project-card__media" data-distort-media data-reveal-img><img src="https://picsum.photos/id/942/900/1125" alt="Sculptural white concrete wall with a slender vertical slot against a black sky" width="900" height="1125" loading="lazy"></div>
+            <div class="project-card__info">
+              <div><h3 class="project-card__title">Meridian Pavilion</h3><p class="project-card__meta">Dubai, UAE</p></div>
+              <span class="project-card__tag">Cultural · 2024</span>
+            </div>
+          </a>
+          <a class="project-card" href="work.html#claustro-hotel" data-cursor="View" data-distort>
+            <div class="media project-card__media" data-distort-media data-reveal-img><img src="https://picsum.photos/id/546/900/1125" alt="Vaulted stone cloister corridor washed in warm afternoon light" width="900" height="1125" loading="lazy"></div>
+            <div class="project-card__info">
+              <div><h3 class="project-card__title">Claustro Hotel</h3><p class="project-card__meta">Évora, Portugal</p></div>
+              <span class="project-card__tag">Hospitality · 2023</span>
+            </div>
+          </a>
+          <a class="project-card" href="work.html#terracos-do-tejo" data-cursor="View" data-distort>
+            <div class="media project-card__media" data-distort-media data-reveal-img><img src="https://picsum.photos/id/1081/1400/1050" alt="Stacked white curving balconies of a residential building against a pale sky" width="1400" height="1050" loading="lazy"></div>
+            <div class="project-card__info">
+              <div><h3 class="project-card__title">Terraços do Tejo</h3><p class="project-card__meta">Lisbon, Portugal</p></div>
+              <span class="project-card__tag">Residential · 2025</span>
+            </div>
+          </a>
+        </div>
+        <div class="featured__more">
+          <a class="btn btn--ghost-dark" href="work.html" data-magnetic="0.25"><span class="roll"><span data-text="See all nine projects">See all nine projects</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="voices section is-ink" aria-labelledby="voices-title" data-slider>
+      <div class="container">
+        <div class="sect-head">
+          <div class="sect-head__meta">
+            <span class="tag">Clients</span>
+            <span class="index"><b>06</b> / 06</span>
+          </div>
+          <h2 class="sect-head__title" id="voices-title" data-split>Kind words from people <span class="tone">who live in our work.</span></h2>
+        </div>
+
+        <div class="voices__viewport" data-cursor="Drag">
+          <ul class="voices__track" aria-label="Testimonials">
+            <li class="voice" aria-roledescription="slide" aria-label="1 of 5">
+              <svg class="voice__mark" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true"><path d="M0 30V17C0 7.5 5 1.6 15 0l1.6 4C11 5.6 8.4 9 8.2 13.6H16V30H0Zm23 0V17C23 7.5 28 1.6 38 0l1.6 4c-5.6 1.6-8.2 5-8.4 9.6H39V30H23Z"/></svg>
+              <blockquote><p>They priced the drawings before we fell in love with them. Two years later the house came in €11,000 under budget — I didn’t know that was possible.</p></blockquote>
+              <div class="voice__by"><span class="voice__avatar" aria-hidden="true">ML</span><div><p class="voice__name">Margarida Lopes</p><p class="voice__role">Homeowner · Casa Alva, Comporta</p></div></div>
+            </li>
+            <li class="voice" aria-roledescription="slide" aria-label="2 of 5">
+              <svg class="voice__mark" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true"><path d="M0 30V17C0 7.5 5 1.6 15 0l1.6 4C11 5.6 8.4 9 8.2 13.6H16V30H0Zm23 0V17C23 7.5 28 1.6 38 0l1.6 4c-5.6 1.6-8.2 5-8.4 9.6H39V30H23Z"/></svg>
+              <blockquote><p>Oriel treated a sixteenth-century cloister like a living thing. Our guests notice the light long before they notice the thread count.</p></blockquote>
+              <div class="voice__by"><span class="voice__avatar" aria-hidden="true">HV</span><div><p class="voice__name">Henrique Vaz</p><p class="voice__role">Managing Director · Claustro Hotel, Évora</p></div></div>
+            </li>
+            <li class="voice" aria-roledescription="slide" aria-label="3 of 5">
+              <svg class="voice__mark" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true"><path d="M0 30V17C0 7.5 5 1.6 15 0l1.6 4C11 5.6 8.4 9 8.2 13.6H16V30H0Zm23 0V17C23 7.5 28 1.6 38 0l1.6 4c-5.6 1.6-8.2 5-8.4 9.6H39V30H23Z"/></svg>
+              <blockquote><p>One contract, one phone number, one team. For a pavilion built in fourteen months of desert heat, that clarity was everything.</p></blockquote>
+              <div class="voice__by"><span class="voice__avatar" aria-hidden="true">LM</span><div><p class="voice__name">Layla Al Mansoori</p><p class="voice__role">Programme Director · Meridian Cultural Foundation</p></div></div>
+            </li>
+            <li class="voice" aria-roledescription="slide" aria-label="4 of 5">
+              <svg class="voice__mark" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true"><path d="M0 30V17C0 7.5 5 1.6 15 0l1.6 4C11 5.6 8.4 9 8.2 13.6H16V30H0Zm23 0V17C23 7.5 28 1.6 38 0l1.6 4c-5.6 1.6-8.2 5-8.4 9.6H39V30H23Z"/></svg>
+              <blockquote><p>They moved our engineers out of a grey box and into a timber building people genuinely want to come to on a Monday.</p></blockquote>
+              <div class="voice__by"><span class="voice__avatar" aria-hidden="true">LB</span><div><p class="voice__name">Lukas Brunner</p><p class="voice__role">COO · Holzwerk AG, Basel</p></div></div>
+            </li>
+            <li class="voice" aria-roledescription="slide" aria-label="5 of 5">
+              <svg class="voice__mark" viewBox="0 0 40 30" fill="currentColor" aria-hidden="true"><path d="M0 30V17C0 7.5 5 1.6 15 0l1.6 4C11 5.6 8.4 9 8.2 13.6H16V30H0Zm23 0V17C23 7.5 28 1.6 38 0l1.6 4c-5.6 1.6-8.2 5-8.4 9.6H39V30H23Z"/></svg>
+              <blockquote><p>Every Friday at five, a short film from site. Fifty-two apartments, and I have never felt calmer about a project of this size.</p></blockquote>
+              <div class="voice__by"><span class="voice__avatar" aria-hidden="true">SA</span><div><p class="voice__name">Sofia Andrade</p><p class="voice__role">Developer · Terraços do Tejo, Lisbon</p></div></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="voices__controls">
+          <button class="ctrl" type="button" data-prev aria-label="Previous testimonial"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+          <span class="voices__count num" aria-live="polite"><b data-current>01</b> / 05</span>
+          <button class="ctrl" type="button" data-next aria-label="Next testimonial"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <div class="voices__bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="cta" aria-labelledby="cta-title" data-cta>
+      <div class="cta__blob cta__blob--a" aria-hidden="true"></div>
+      <div class="cta__blob cta__blob--b" aria-hidden="true"></div>
+      <div class="cta__blob cta__blob--c" aria-hidden="true"></div>
+      <div class="container cta__inner">
+        <span class="tag tag--light" data-reveal>Have a site in mind?</span>
+        <h2 class="cta__title" id="cta-title" data-split>Let’s make it <br><em>hold the light.</em></h2>
+        <a class="btn-orb" href="contact.html" data-magnetic="0.45"><span class="btn-orb__inner" data-magnetic-inner>Start a project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <p class="cta__note" data-reveal>Typical reply within one working day · <a href="mailto:hello@oriel.studio">hello@oriel.studio</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__news">
+          <span class="tag tag--light">The Daylight Letter</span>
+          <h2 class="footer__title">Notes on light, material and making — <span class="serif">four times a year.</span></h2>
+          <form class="newsletter" data-newsletter novalidate>
+            <label class="sr-only" for="nl-email">Email address</label>
+            <div class="newsletter__row">
+              <input id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+              <button class="btn btn--accent btn--small" type="submit"><span class="roll"><span data-text="Subscribe">Subscribe</span></span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+            </div>
+            <p class="newsletter__msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <nav class="footer__col footer__col--nav" aria-label="Footer">
+          <h3>Sitemap</h3>
+          <ul class="footer__list">
+            <li><a href="index.html"><span class="roll"><span data-text="Home">Home</span></span></a></li>
+            <li><a href="about.html"><span class="roll"><span data-text="Studio">Studio</span></span></a></li>
+            <li><a href="services.html"><span class="roll"><span data-text="Services">Services</span></span></a></li>
+            <li><a href="work.html"><span class="roll"><span data-text="Work">Work</span></span></a></li>
+            <li><a href="contact.html"><span class="roll"><span data-text="Contact">Contact</span></span></a></li>
+          </ul>
+        </nav>
+        <div class="footer__col footer__col--contact">
+          <h3>Studios</h3>
+          <ul class="footer__list">
+            <li><a href="mailto:hello@oriel.studio"><span class="roll"><span data-text="hello@oriel.studio">hello@oriel.studio</span></span></a></li>
+            <li><a href="tel:+351213040118"><span class="roll"><span data-text="+351 213 040 118">+351 213 040 118</span></span></a></li>
+          </ul>
+          <address class="footer__address">Rua da Junqueira 214<br>1300-344 Lisboa, Portugal<br>Also in Zürich &amp; Dubai</address>
+        </div>
+        <div class="footer__col footer__col--social">
+          <h3>Follow</h3>
+          <ul class="footer__list">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="roll"><span data-text="Instagram">Instagram</span></span></a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="roll"><span data-text="LinkedIn">LinkedIn</span></span></a></li>
+            <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener"><span class="roll"><span data-text="Pinterest">Pinterest</span></span></a></li>
+            <li><a href="https://www.behance.net/" target="_blank" rel="noopener"><span class="roll"><span data-text="Behance">Behance</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true"><span class="footer__char">o</span><span class="footer__char">r</span><span class="footer__char">i</span><span class="footer__char">e</span><span class="footer__char">l</span><span class="footer__char footer__char--dot">.</span></div>
+    <div class="container">
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Oriel Studio Lda. All rights reserved.</p>
+        <p class="footer__clock">Lisbon <time data-clock>--:--:--</time></p>
+        <p>Designed &amp; developed by <a href="https://anush-kr.vercel.app/" target="_blank" rel="noopener">Anush K R</a></p>
+        <button class="to-top" type="button" data-to-top><span>Back to top</span><span class="to-top__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg></span></button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
